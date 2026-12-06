@@ -24,6 +24,20 @@ ROOT = Path(__file__).resolve().parent.parent / 'i18n'
 PLACEHOLDER = re.compile(r'\{(\w+)\}')
 PLURAL_KEYS = {'zero', 'one', 'two', 'few', 'many', 'other'}
 
+# Known Russianisms / non-nautical calques to guard against in Bulgarian strings.
+BANNED_TERMS = {
+    'bg': [
+        (re.compile(r'\bоттяжк', re.I), 'use „натяжка“ / „ванг“ (оттяжка is a Russianism)'),
+        (re.compile(r'\bкулачков', re.I), 'use „челюстен / ексцентриков стопор“ (кулачков is a Russianism)'),
+        (re.compile(r'\bоткренван', re.I), 'use „откреняване“ (Bulgarian spelling)'),
+        (re.compile(r'\bкормил', re.I), 'use „рул“ for sailboat rudder (кормило is a steering wheel)'),
+        (re.compile(r'\bламел', re.I), 'use „лати“ (банели) for sail battens'),
+        (re.compile(r'плавателн\w+\s+възглавниц', re.I), 'use „балони“ for buoyancy bags'),
+        (re.compile(r'лично\s+плавателно\s+средство', re.I), 'use „индивидуално спасително средство“ for PFD'),
+        (re.compile(r'\bчерпак\b', re.I), 'use „черпалка“ for boat bailer'),
+    ],
+}
+
 
 def is_plural(v):
     return isinstance(v, dict) and v and set(v) <= PLURAL_KEYS and 'other' in v
@@ -117,6 +131,10 @@ def check(lang, ns, verbose):
             done_words += words(s)
             if v == s:
                 report['same'].append(path)
+    for path, s in leaves(tr):
+        for pat, hint in BANNED_TERMS.get(lang, ()):
+            if pat.search(s):
+                report['errors'].append(f'{path}: banned term ({hint})')
     total = sum(1 for _ in leaves(en))
     total_words = sum(words(s) for _, s in leaves(en))
     return total, total_words, done, done_words, report, tr.get('_status', '')

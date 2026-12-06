@@ -64,7 +64,7 @@
       "spec": [["Goussets", "2, sur la chute"], ["Carbone", "Interdit"]] },
     "window": { "name": "Fenêtre", "text": "Un panneau transparent en bas de la voile. Regarde au travers pour voir les bateaux cachés derrière ta voile." },
     "sailNumber": { "name": "Numéro de voile", "text": "Les lettres du pays (BUL, c’est la Bulgarie) et le numéro du bateau. Côté tribord, le numéro est sur la rangée du haut ; côté bâbord, sur la rangée du bas. Ainsi, les deux côtés ne se cachent pas.",
-      "note": "Ce bateau est BUL 1947 : l’année où Clark Mills a dessiné l’Optimist." },
+      "note": "Ce bateau est BUL 9000 : 9000 est le code postal de Varna, en Bulgarie." },
 
     "daggerboard": { "name": "Dérive", "text": "Une planche plate que l’on enfonce dans le puits. Sous l’eau, elle empêche le bateau de glisser de côté : tu peux naviguer en travers du vent, et même remonter vers lui. Remonte-la en partie quand le vent vient de derrière.",
       "spec": [["Taille", "1067 × 285 mm"], ["Épaisseur", "14–15 mm"], ["Poids", "≥ 2 kg, et elle doit flotter"]],

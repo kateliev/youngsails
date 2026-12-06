@@ -64,7 +64,7 @@
       "spec": [["Pockets", "2, in the leech"], ["Carbon", "Not allowed"]] },
     "window": { "name": "Window", "text": "A clear panel low in the sail. Look through it for boats hidden behind your sail." },
     "sailNumber": { "name": "Sail number", "text": "The country letters (BUL is Bulgaria) and the boat’s own number. On the starboard side the number is in the upper row, on the port side in the lower row, so the two sides do not cover each other.",
-      "note": "This boat is BUL 1947: the year Clark Mills designed the Optimist." },
+      "note": "This boat is BUL 9000: 9000 is the postal code of Varna, Bulgaria." },
 
     "daggerboard": { "name": "Daggerboard", "text": "A flat board pushed down through the case. Under water it stops the boat sliding sideways, so you can sail across the wind and even toward it. Lift it part of the way when the wind is behind you.",
       "spec": [["Size", "1067 × 285 mm"], ["Thickness", "14–15 mm"], ["Weight", "≥ 2 kg, and it must float"]],

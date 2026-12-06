@@ -73,7 +73,7 @@
       "spec": [["Unterkante", "≤ 495 mm"]] },
     "sailNumber": { "name": "Segelnummer", "text": "Die Länderbuchstaben (BUL steht für Bulgarien) und die Nummer des Boots. Sie stehen schräg, wie die Segellatten. Die Steuerbordseite ist höher gedruckt als die Backbordseite, damit sich die beiden Seiten nie verdecken.",
       "spec": [["Höhe", "300 mm"], ["Steuerbord-Nummern", "400 mm unter der mittleren Latte"]],
-      "note": "Dieses Boot ist BUL 2026. Das Klassenlogo ist eine geschützte Marke, deshalb fehlt es an diesem Modell." },
+      "note": "Dieses Boot ist BUL 9000 (9000 ist die Postleitzahl von Warna, Bulgarien). Das Klassenlogo ist eine geschützte Marke, deshalb fehlt es an diesem Modell." },
     "telltales": { "name": "Windfäden", "text": "Kurze Fäden aus Wolle oder Band am Segel: rot auf der Backbordseite, grün auf der Steuerbordseite. Wenn alle glatt nach hinten wehen, ist dein Segel gut getrimmt." },
 
     "daggerboard": { "name": "Schwert", "text": "Die flache Flosse, die du durch den Schlitz nach unten schiebst. Unter Wasser verhindert sie, dass das Boot seitlich abtreibt. So kannst du quer zum Wind und gegen den Wind segeln. Zieh sie ein Stück hoch, wenn der Wind von hinten kommt.",

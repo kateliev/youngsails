@@ -74,7 +74,7 @@
       "spec": [["Bottom edge", "≤ 495 mm"]] },
     "sailNumber": { "name": "Sail number", "text": "The country letters (BUL is Bulgaria) and the boat's number. They slope like the battens. The starboard side is printed higher than the port side, so the two sides never cover each other.",
       "spec": [["Height", "300 mm"], ["Starboard numbers", "400 mm below the middle batten"]],
-      "note": "This boat is BUL 2026. The class logo is a trademark, so it is left off this model." },
+      "note": "This boat is BUL 9000 (9000 is the postal code of Varna, Bulgaria). The class logo is a trademark, so it is left off this model." },
     "telltales": { "name": "Telltales", "text": "Short strips of wool or ribbon on the sail: red on the port side, green on the starboard side. When they all stream back smoothly, your sail is set well." },
 
     "daggerboard": { "name": "Daggerboard", "text": "The flat foil you push down through the slot. Under water it stops the boat sliding sideways, so you can sail across the wind and toward it. Pull it partly up when the wind is behind you.",

@@ -73,7 +73,7 @@
       "spec": [["Bord du bas", "≤ 495 mm"]] },
     "sailNumber": { "name": "Numéro de voile", "text": "Les lettres du pays (BUL, c’est la Bulgarie) et le numéro du bateau. Ils sont inclinés comme les lattes. Le côté tribord est imprimé plus haut que le côté bâbord : ainsi, les deux côtés ne se cachent jamais.",
       "spec": [["Hauteur", "300 mm"], ["Numéros tribord", "400 mm sous la latte du milieu"]],
-      "note": "Ce bateau est BUL 2026. Le logo de la classe est une marque déposée : il n’est donc pas sur ce modèle." },
+      "note": "Ce bateau est BUL 9000 (9000 est le code postal de Varna, en Bulgarie). Le logo de la classe est une marque déposée : il n’est donc pas sur ce modèle." },
     "telltales": { "name": "Penons", "text": "De petits brins de laine ou de ruban sur la voile : rouges côté bâbord, verts côté tribord. Quand ils filent tous bien vers l’arrière, ta voile est bien réglée." },
 
     "daggerboard": { "name": "Dérive", "text": "Le plan plat que tu enfonces dans le puits. Sous l’eau, elle empêche le bateau de glisser de côté : tu peux naviguer en travers du vent et remonter vers lui. Remonte-la en partie quand le vent vient de derrière.",

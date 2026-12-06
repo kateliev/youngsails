@@ -64,7 +64,7 @@
       "spec": [["Taschen", "2, im Achterliek"], ["Carbon", "Nicht erlaubt"]] },
     "window": { "name": "Fenster", "text": "Ein durchsichtiges Feld unten im Segel. Schau hindurch, um Boote hinter deinem Segel zu sehen." },
     "sailNumber": { "name": "Segelnummer", "text": "Die Länderbuchstaben (BUL steht für Bulgarien) und die eigene Nummer des Boots. Auf der Steuerbordseite steht die Nummer in der oberen Reihe, auf der Backbordseite in der unteren. So verdecken sich die beiden Seiten nicht.",
-      "note": "Dieses Boot ist BUL 1947: das Jahr, in dem Clark Mills den Optimist entworfen hat." },
+      "note": "Dieses Boot ist BUL 9000: 9000 ist die Postleitzahl von Warna, Bulgarien." },
 
     "daggerboard": { "name": "Schwert", "text": "Ein flaches Brett, das du durch den Schwertkasten nach unten schiebst. Unter Wasser verhindert es, dass das Boot seitlich abtreibt. So kannst du quer zum Wind und sogar gegen den Wind segeln. Zieh es ein Stück hoch, wenn der Wind von hinten kommt.",
       "spec": [["Größe", "1067 × 285 mm"], ["Dicke", "14–15 mm"], ["Gewicht", "≥ 2 kg, und es muss schwimmen"]],

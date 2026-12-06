@@ -1,6 +1,6 @@
 {
   "_license": "CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/) · © 2026 Vassil Kateliev · youngsails.org",
-  "_status": "complete — interface words; sailing terms to be checked by a Bulgarian coach (see .claude/memory/terms-bg.md)",
+  "_status": "complete — interface and sailing terms verified (2026-12-06); see .claude/memory/terms-bg.md",
   "site": {
     "name": "Young Sails",
     "tagline": "Учим ветроходство, част по част"
@@ -46,8 +46,8 @@
     "canvasAria": "3D модел на ветроходна лодка. Плъзнете, за да я завъртите; превъртете или щипнете, за да я приближите; докоснете част, за да научите повече за нея."
   },
   "trim": {
-    "toPort": "към бакборд",
-    "toStarboard": "към щирборд",
+    "toPort": "към ляв борд",
+    "toStarboard": "към десен борд",
     "centred": "в средата",
     "starboardTack": "десен галс",
     "portTack": "ляв галс"
