@@ -9,6 +9,7 @@ import { SECTIONS, LANGS, DEFAULT_LANG, SITE } from './config.js';
 import { pickLang, loadStrings, setLang, t } from './i18n.js';
 
 const ROOT = new URL('../../../', import.meta.url);
+const PAGE_TITLE = document.title;
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const GLOBE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg>';
 
@@ -62,10 +63,12 @@ export function syncNavClass(cls) {
 // Site footer: copyright (owner's GitHub profile), domain, code and content licences, source repository, e-mail.
 // Any page with <footer id="siteFoot" class="site-foot"></footer> gets it. Words come from common.json → foot;
 // mountSiteNav passes its strings, a page without navigation (404) lets the footer load them.
-export async function mountSiteFoot(S) {
+export async function mountSiteFoot(S, opts = {}) {
+  const lang = pickLang();
+  trackVisit({ lang, is404: !!opts.is404 });
   const el = document.getElementById('siteFoot');
   if (!el) return;
-  S ??= await loadStrings('common', pickLang());
+  S ??= await loadStrings('common', lang);
   const lic = (key, l) => esc(t(S, key)).replace('{l}', `<a href="${l.url}" rel="license">${esc(l.name)}</a>`);
   const sep = '<span aria-hidden="true">·</span>';
   el.innerHTML = `<span>© <a href="${SITE.ownerUrl}" rel="author">${esc(SITE.owner)}</a></span>${sep}<span>${SITE.domain}</span>`
@@ -77,4 +80,76 @@ export async function mountSiteFoot(S) {
   mail.textContent = addr();
   const arm = () => { mail.href = 'mailto:' + addr(); };
   for (const ev of ['pointerdown', 'focus', 'keydown']) mail.addEventListener(ev, arm, { once: true });
+}
+
+/* ---------------- cookie-less visitor counter (GoatCounter) ----------------
+   Fires only on SITE.domain, never on localhost or forks. Strips ?lang / ?class
+   so every section aggregates under one clean path, records 404 paths as /404/…,
+   and sends the active language once per tab session as a non-session event.
+   Visit any page with #toggle-goatcounter to opt your own browser out or back in. */
+let counted = false;
+if (location.hash === '#toggle-goatcounter') {
+  try {
+    if (localStorage.getItem('skipgc') === 't') {
+      localStorage.removeItem('skipgc');
+      alert('GoatCounter tracking is now ENABLED in this browser.');
+    } else {
+      localStorage.setItem('skipgc', 't');
+      alert('GoatCounter tracking is now DISABLED in this browser.');
+    }
+  } catch { /* storage blocked */ }
+}
+
+function sendBeaconHit(data) {
+  if (!SITE.statsEndpoint) return;
+  const q = new URLSearchParams();
+  for (const [k, v] of Object.entries(data)) {
+    if (v !== '' && v !== null && v !== undefined && v !== false) q.set(k, String(v));
+  }
+  q.set('rnd', Math.random().toString(36).slice(2, 7));
+  const url = `${SITE.statsEndpoint}?${q}`;
+  if (navigator.sendBeacon?.(url)) return;
+  const img = document.createElement('img');
+  Object.assign(img.style, { position: 'absolute', bottom: '0', width: '1px', height: '1px' });
+  img.alt = ''; img.setAttribute('aria-hidden', 'true');
+  const rm = () => img.remove();
+  img.addEventListener('load', rm, { once: true });
+  img.addEventListener('error', rm, { once: true });
+  img.src = url;
+  document.body?.appendChild(img);
+}
+
+function trackVisit({ lang, is404 }) {
+  if (counted || !SITE.statsEndpoint) return;
+  if (location.hostname.replace(/^www\./, '') !== SITE.domain) return;
+  if (location !== parent.location) return;
+  if (navigator.webdriver || window._phantom || window.__nightmare || document.__selenium_unwrapped) return;
+  try { if (localStorage.getItem('skipgc') === 't') return; } catch { /* ignore */ }
+  counted = true;
+
+  const fire = () => {
+    const pathname = location.pathname || '/';
+    sendBeaconHit({
+      p: is404 ? `/404${pathname}` : pathname,
+      t: is404 ? `404 · ${pathname}` : PAGE_TITLE,
+      r: document.referrer,
+      s: window.screen?.width || '',
+    });
+    try {
+      if (!is404 && lang && sessionStorage.getItem('ys.stat.lang') !== lang) {
+        sessionStorage.setItem('ys.stat.lang', lang);
+        sendBeaconHit({ p: `lang/${lang}`, t: `Language: ${lang.toUpperCase()}`, e: true, ns: true });
+      }
+    } catch { /* sessionStorage blocked */ }
+  };
+
+  if (!('visibilityState' in document) || document.visibilityState === 'visible') fire();
+  else {
+    const onVis = () => {
+      if (document.visibilityState !== 'visible') return;
+      document.removeEventListener('visibilitychange', onVis);
+      fire();
+    };
+    document.addEventListener('visibilitychange', onVis);
+  }
 }
